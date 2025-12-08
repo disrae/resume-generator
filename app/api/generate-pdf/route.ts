@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     await browser.close()
 
     // Return PDF as downloadable file
-    return new Response(pdfBuffer, {
+    return new Response(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="Daniel_Israel_Resume.pdf"'
